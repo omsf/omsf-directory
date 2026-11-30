@@ -1,0 +1,14 @@
+name: bio-pipelines
+description: "Declarative in-database bioprocess compiler, 4th-order Runge-Kutta (RK4) cascade digital twin, and Pareto swarm explorer powered by pg_bio and PostgreSQL."
+repository: https://github.com/jonatas/bio-pipelines
+docs: https://github.com/jonatas/bio-pipelines/blob/main/README.md
+licenses:
+  - PostgreSQL
+  - CC-BY-4.0
+languages:
+  - Python
+tags:
+  - Bioinformatics
+  - Protein Engineering
+  - Systems Biology
+  - Computational Biology
