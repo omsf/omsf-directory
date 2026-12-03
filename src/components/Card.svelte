@@ -106,8 +106,9 @@
     {#each allTags as tag (tag)}
       <span
         class="font-omsf-subheading bg-omsf-gray mr-2 mb-2 inline-block max-w-full rounded-full px-3 py-1 text-sm text-gray-700 break-words"
-        >{tag}</span
       >
+        {tag}
+      </span>
     {/each}
   </div>
 </article>
