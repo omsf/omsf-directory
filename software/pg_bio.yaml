@@ -1,0 +1,13 @@
+name: pg_bio
+description: "High-performance PostgreSQL extension written in Rust (pgrx) providing 3D Z-order spatial indexing for PDB/mmCIF protein structures, ESM vector embeddings, Foldseek 3Di structural homology, and in-database bioprocess kinetics."
+repository: https://github.com/jonatas/pg_bio
+docs: https://github.com/jonatas/pg_bio/blob/main/README.md
+licenses:
+  - PostgreSQL
+languages:
+  - Rust
+tags:
+  - Bioinformatics
+  - Structural Biology
+  - Protein Engineering
+  - PDB
