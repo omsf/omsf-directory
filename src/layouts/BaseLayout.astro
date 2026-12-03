@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "@fontsource-variable/source-code-pro";
 import "@fontsource/anonymous-pro";
 import "@fontsource/barlow";
+import { getCollection } from "astro:content";
 import Header from "../components/Header.astro";
 import Menu from "../components/Menu.astro";
 import Footer from "../components/Footer.astro";
@@ -12,6 +13,30 @@ interface Props {
   currentPage: string;
 }
 const { currentPage } = Astro.props;
+const [
+  software,
+  workflows,
+  infrastructure,
+  openffWorkflows,
+  openfeWorkflows,
+  openadmetWorkflows,
+] = await Promise.all([
+  getCollection("software"),
+  getCollection("workflows"),
+  getCollection("infrastructure"),
+  getCollection("openffWorkflows"),
+  getCollection("openfeWorkflows"),
+  getCollection("openadmetWorkflows"),
+]);
+const categoryCounts = {
+  software: software.length,
+  workflows:
+    workflows.length +
+    openffWorkflows.length +
+    openfeWorkflows.length +
+    openadmetWorkflows.length,
+  infrastructure: infrastructure.length,
+};
 ---
 
 <html lang="en" class="overflow-y-scroll">
@@ -26,7 +51,7 @@ const { currentPage } = Astro.props;
   <main>
     <body>
       <Header transition:animate="none" />
-      <Menu currentPage={currentPage} />
+      <Menu currentPage={currentPage} categoryCounts={categoryCounts} />
       <slot />
     </body>
   </main>
