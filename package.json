@@ -25,9 +25,9 @@
     "@fontsource/anonymous-pro": "^5.3.0",
     "@fontsource/barlow": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "spdx-license-ids": "^3.0.24",
-    "svelte": "^5.59.2",
+    "svelte": "^5.60.0",
     "tailwindcss": "^4.1.14",
     "typescript": "^6.0.3"
   },
