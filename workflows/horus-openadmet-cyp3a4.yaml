@@ -1,0 +1,12 @@
+name: "Horus Port: OpenADMET Showcase (CYP3A4)"
+description: "Trains and cross-validates CYP3A4 inhibition models in parallel with OpenADMET, compares them and predicts pIC50 with the best one."
+repository: https://github.com/temple-compute/pantheon/tree/main/workflows/drug-discovery/w10-openadmet-cyp3a4
+link: https://os.templecompute.com/library/openadmet-cyp3a4-inhibition-models-a7edd9
+licenses:
+  - MIT
+  - CC-BY-SA-3.0
+languages:
+  - Python
+tags:
+  - ADMET
+  - Machine Learning
