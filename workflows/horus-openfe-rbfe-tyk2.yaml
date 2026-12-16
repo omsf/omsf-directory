@@ -1,0 +1,10 @@
+name: "Horus Port: OpenFE RBFE CLI Tutorial (TYK2)"
+description: "Runs the OpenFE CLI RBFE tutorial as a DAG: AM1-BCC charges, a Kartograf network, one openfe quickrun per leg in parallel, then openfe gather and a Mol* report."
+repository: https://github.com/temple-compute/pantheon/tree/main/workflows/drug-discovery/w09-openfe-rbfe-tyk2
+link: https://os.templecompute.com/library/openfe-relative-binding-free-energies-00292e
+licenses:
+  - MIT
+languages:
+  - Python
+tags:
+  - Free Energy Calculation

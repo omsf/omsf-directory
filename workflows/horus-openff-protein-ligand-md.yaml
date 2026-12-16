@@ -1,0 +1,12 @@
+name: "Horus Port: OpenFF Toolkit Showcase (Protein-Ligand MD)"
+description: "Parameterizes a protein-ligand complex with OpenFF Sage and ff14SB via Interchange, runs OpenMM replicas in parallel and reports protein and ligand RMSD."
+repository: https://github.com/temple-compute/pantheon/tree/main/workflows/drug-discovery/w11-openff-protein-ligand-md
+link: https://os.templecompute.com/library/openff-protein-ligand-md-fff564
+licenses:
+  - MIT
+languages:
+  - Python
+tags:
+  - Molecular Dynamics
+  - Protein-Ligand
+  - Force Fields

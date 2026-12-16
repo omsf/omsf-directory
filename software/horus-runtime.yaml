@@ -1,0 +1,12 @@
+name: Horus Runtime
+description: "Workflow engine that runs task DAGs written in YAML or Python, locally or as Slurm jobs via the horus-slurm plugin, and skips finished tasks on re-runs."
+repository: https://github.com/temple-compute/horus-runtime
+docs: https://docs.templecompute.com
+link: https://www.templecompute.com
+licenses:
+  - AGPL-3.0-only
+languages:
+  - Python
+tags:
+  - Simulation Orchestration
+  - HPC

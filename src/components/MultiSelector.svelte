@@ -120,9 +120,9 @@
             }
           }}
         />
-        <Bubble onclick={addCustomItem} disabled={!customInput.trim()}
-          >{addButtonText}</Bubble
-        >
+        <Bubble onclick={addCustomItem} disabled={!customInput.trim()}>
+          {addButtonText}
+        </Bubble>
       </div>
     </div>
   {/if}

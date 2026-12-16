@@ -92,8 +92,10 @@
         href="http://github.com/omsf/omsf-directory"
         class="underline"
         target="_blank"
-        rel="noopener noreferrer">here</a
-      >. Create a YAML file with your copied contents in the software,
+        rel="noopener noreferrer"
+      >
+        here
+      </a>. Create a YAML file with your copied contents in the software,
       workflows, or infrastructure folder. We will review your submission as
       soon as we can!
     </p>
@@ -162,27 +164,29 @@
         error={validation.fieldErrors.licenses?.[0]}
       ></MultiSelector>
       <p class="-mt-4 mb-6 text-sm text-gray-500 font-omsf-descriptive">
-        <span class="block"
-          >Example: <code>Proprietary</code> becomes
-          <code>LicenseRef-Proprietary</code></span
-        >
-        <span class="block"
-          >LicenseRef format details:
+        <span class="block">
+          Example: <code>Proprietary</code> becomes
+          <code>LicenseRef-Proprietary</code>
+        </span>
+        <span class="block">
+          LicenseRef format details:
           <a
             href="https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/"
             class="underline"
             target="_blank"
-            rel="noopener noreferrer">SPDX license expressions spec</a
-          ></span
-        >
+            rel="noopener noreferrer"
+          >
+            SPDX license expressions spec
+          </a>
+        </span>
       </p>
       <Field
         bind:value={tags}
         type="text"
         name="Tags *"
         required={false}
-        placeholder="tag1,tag2,tag3"
-        description="A comma-seperated lists of tags"
+        placeholder="Cheminformatics, Molecular Modeling, 3D Geometry"
+        description="Comma-separated tags, each starting with an uppercase letter or digit"
         error={validation.fieldErrors.tags?.[0]}
       ></Field>
       <MultiSelector
@@ -206,9 +210,9 @@
         <div class="mb-4">
           <Card {...cardContent}></Card>
         </div>
-        <Bubble onclick={() => copyYamlToClipboard()} disabled={!isFormValid}
-          >Copy YAML</Bubble
-        >
+        <Bubble onclick={() => copyYamlToClipboard()} disabled={!isFormValid}>
+          Copy YAML
+        </Bubble>
       </div>
     </div>
   </div>

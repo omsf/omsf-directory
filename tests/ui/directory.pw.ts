@@ -50,11 +50,11 @@ test("all menu items can be opened", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: /^Filters/ })).toBeVisible();
 
-  await page.getByRole("link", { name: "Workflows" }).click();
+  await page.getByRole("link", { name: /^Workflows/ }).click();
   await expect(page).toHaveURL(/\/workflows\/?$/);
   await expect(page.getByRole("button", { name: /^Filters/ })).toBeVisible();
 
-  await page.getByRole("link", { name: "Infrastructure" }).click();
+  await page.getByRole("link", { name: /^Infrastructure/ }).click();
   await expect(page).toHaveURL(/\/infrastructure\/?$/);
   await expect(page.getByRole("button", { name: /^Filters/ })).toBeVisible();
 
@@ -64,9 +64,26 @@ test("all menu items can be opened", async ({ page }) => {
     page.getByRole("heading", { name: "Add New Entry" }),
   ).toBeVisible();
 
-  await page.getByRole("link", { name: "Software" }).click();
+  await page.getByRole("link", { name: /^Software/ }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("button", { name: /^Filters/ })).toBeVisible();
+});
+
+test("category counts match the displayed cards", async ({ page }) => {
+  for (const [category, path] of [
+    ["Software", "/"],
+    ["Workflows", "/workflows"],
+    ["Infrastructure", "/infrastructure"],
+  ]) {
+    await page.goto(path);
+    await expect(cards(page).first()).toBeVisible();
+
+    const categoryLink = page.getByRole("link", {
+      name: new RegExp(`^${category} \\((\\d+)\\)$`),
+    });
+    const count = Number((await categoryLink.innerText()).match(/\d+/)?.[0]);
+    expect(count).toBe(await cards(page).count());
+  }
 });
 
 test("required fields control YAML output", async ({ page }) => {
@@ -80,7 +97,7 @@ test("required fields control YAML output", async ({ page }) => {
       "A project used to test the directory form.",
     ],
     [page.getByLabel("Repository URL *"), "https://github.com/omsf/example"],
-    [page.getByLabel("Tags *"), "testing"],
+    [page.getByLabel("Tags *"), "Testing"],
   ] as const;
   const requiredChoices = [page.getByLabel("MIT"), page.getByLabel("Python")];
 
@@ -95,6 +112,14 @@ test("required fields control YAML output", async ({ page }) => {
     await field.fill(value);
     await expect(copyYaml).toBeEnabled();
   }
+  await page.getByLabel("Tags *").fill("testing");
+  await expect(copyYaml).toBeDisabled();
+  await expect(
+    page.getByText("Tags must start with an uppercase letter or digit"),
+  ).toBeVisible();
+  await page.getByLabel("Tags *").fill("Testing");
+  await expect(copyYaml).toBeEnabled();
+
   for (const choice of requiredChoices) {
     await choice.uncheck();
     await expect(copyYaml).toBeDisabled();

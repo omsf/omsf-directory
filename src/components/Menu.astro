@@ -3,19 +3,28 @@ import AstroBubble from "./AstroBubble.astro";
 
 interface Props {
   currentPage: string;
+  categoryCounts: {
+    software: number;
+    workflows: number;
+    infrastructure: number;
+  };
 }
-const { currentPage } = Astro.props;
+const { currentPage, categoryCounts } = Astro.props;
 ---
 
 <div class="my-4 flex flex-wrap justify-center gap-2">
-  <AstroBubble tag="Software" select={currentPage === "software"} href="/" />
   <AstroBubble
-    tag="Workflows"
+    tag={`Software (${categoryCounts.software})`}
+    select={currentPage === "software"}
+    href="/"
+  />
+  <AstroBubble
+    tag={`Workflows (${categoryCounts.workflows})`}
     select={currentPage === "workflows"}
     href="/workflows"
   />
   <AstroBubble
-    tag="Infrastructure"
+    tag={`Infrastructure (${categoryCounts.infrastructure})`}
     select={currentPage === "infrastructure"}
     href="/infrastructure"
   />
