@@ -1,0 +1,16 @@
+description: MIT-licensed, self-hosted AI API gateway and token relay built with Go (Kratos) and React. Provides OpenAI- and Anthropic-compatible endpoints, per-customer API keys, rate limits, and one-command Docker deployment.
+docs: https://docs.ai.dtok.io
+licenses:
+  - MIT
+link: https://ai.dtok.io
+repository: https://github.com/ai-dashboad/ai-panel
+name: AI Panel
+project: AI Panel
+tags:
+  - AI
+  - API Gateway
+  - Self-Hosted
+  - LLM
+languages:
+  - Go
+  - TypeScript
